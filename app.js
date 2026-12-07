@@ -1,50 +1,51 @@
-const filterButtons = document.querySelectorAll(".filter-button");
-const templateCards = document.querySelectorAll(".template-card");
-const toast = document.querySelector(".toast");
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-let toastTimer;
+const filterButtons = [...document.querySelectorAll(".filter")];
+const cards = [...document.querySelectorAll(".template-card")];
+const search = document.querySelector("#template-search");
+const count = document.querySelector("#visible-count");
+const empty = document.querySelector("#empty-state");
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#site-nav");
+let activeFilter = "all";
+
+function updateLibrary() {
+  const query = (search?.value || "").trim().toLowerCase();
+  let visible = 0;
+  cards.forEach((card) => {
+    const categoryMatch = activeFilter === "all" || card.dataset.category === activeFilter;
+    const searchMatch = !query || (card.dataset.title + " " + card.textContent).toLowerCase().includes(query);
+    const show = categoryMatch && searchMatch;
+    card.hidden = !show;
+    if (show) visible += 1;
+  });
+  if (count) count.textContent = String(visible).padStart(2, "0");
+  if (empty) empty.hidden = visible !== 0;
+}
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
+    activeFilter = button.dataset.filter;
     filterButtons.forEach((item) => item.classList.toggle("active", item === button));
-    templateCards.forEach((card) => {
-      card.hidden = filter !== "all" && card.dataset.category !== filter;
-    });
+    updateLibrary();
   });
 });
-
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const path = button.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(path);
-      showToast(`Copied: ${path}`);
-    } catch {
-      showToast("Clipboard access is unavailable in this browser.");
-    }
-  });
+search?.addEventListener("input", updateLibrary);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+    event.preventDefault();
+    search?.focus();
+  }
+  if (event.key === "Escape" && document.activeElement === search) {
+    search.value = "";
+    updateLibrary();
+    search.blur();
+  }
 });
-
-function showToast(message) {
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add("show");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
-}
-
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  }));
-}
-
-const year = document.querySelector("#year");
-if (year) year.textContent = new Date().getFullYear();
+menuButton?.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+}));
+updateLibrary();
