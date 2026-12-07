@@ -1,0 +1,14 @@
+<!-- OpenWeb-BG reusable button patterns. Copy the markup and CSS you need. -->
+<div class="button-group">
+  <a class="button button-primary" href="#">Primary action <span aria-hidden="true">→</span></a>
+  <a class="button button-secondary" href="#">Secondary action</a>
+  <button class="button button-quiet" type="button">Quiet action</button>
+</div>
+<style>
+.button{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border-radius:7px;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.button:hover{transform:translateY(-2px)}
+.button-primary{background:#8c7ae6;color:#fff;border:1px solid #8c7ae6}
+.button-secondary{background:transparent;color:#27243b;border:1px solid #b9b5ca}
+.button-quiet{background:transparent;color:#5d568b;border:1px solid transparent}
+.button:focus-visible{outline:3px solid #70daca;outline-offset:3px}
+</style>
