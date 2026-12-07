@@ -1,14 +1,1 @@
-<!-- OpenWeb-BG reusable button patterns. Copy the markup and CSS you need. -->
-<div class="button-group">
-  <a class="button button-primary" href="#">Primary action <span aria-hidden="true">→</span></a>
-  <a class="button button-secondary" href="#">Secondary action</a>
-  <button class="button button-quiet" type="button">Quiet action</button>
-</div>
-<style>
-.button{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border-radius:7px;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
-.button:hover{transform:translateY(-2px)}
-.button-primary{background:#8c7ae6;color:#fff;border:1px solid #8c7ae6}
-.button-secondary{background:transparent;color:#27243b;border:1px solid #b9b5ca}
-.button-quiet{background:transparent;color:#5d568b;border:1px solid transparent}
-.button:focus-visible{outline:3px solid #70daca;outline-offset:3px}
-</style>
+<!-- OpenWeb-BG button patterns. Use anchors for navigation and buttons for in-page actions. --><div class="owb-actions"><a class="owb-button owb-button--primary" href="#destination">Primary link <span aria-hidden="true">↗</span></a><a class="owb-button owb-button--secondary" href="#more">Secondary link</a><button class="owb-button owb-button--quiet" type="button">Button action</button></div><style>.owb-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.owb-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:11px 17px;border:1px solid transparent;border-radius:6px;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}.owb-button:hover{transform:translateY(-2px)}.owb-button--primary{background:#263b30;color:#fff;border-color:#263b30}.owb-button--primary:hover{background:#3c5a48}.owb-button--secondary{background:transparent;color:#263b30;border-color:#b9c3b6}.owb-button--secondary:hover{background:#edf1e9}.owb-button--quiet{background:transparent;color:#526b4c}.owb-button:focus-visible{outline:3px solid #9ab96b;outline-offset:3px}@media(prefers-reduced-motion:reduce){.owb-button{transition:none}}</style><!-- Replace example href values. Keep button type="button" unless it submits a form. -->
