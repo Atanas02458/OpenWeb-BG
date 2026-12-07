@@ -1,16 +1,18 @@
 # OpenWeb-BG
 
-**Free, modern website starters and reusable interface components for the open web.**
+**A growing open-source collection of website starters and reusable UI patterns.**
 
-OpenWeb-BG is an independent open-source collection designed to give developers and makers a practical starting point for common website projects. The repository is in its early stage and welcomes feedback and contributions.
+OpenWeb-BG helps developers and makers get from blank page to first draft with practical, customizable foundations. The project is early-stage and welcomes thoughtful contributions.
 
-## What's included
+## Explore the collection
 
-- **Portfolio starter** — a clean personal portfolio layout.
-- **SaaS landing page** — a focused product introduction page.
-- **Creative studio starter** — a bold agency / studio layout.
-- **Reusable components** — button patterns and content cards.
-- **Project showcase** — a responsive gallery with category filters.
+| Starter | Purpose | Preview |
+| --- | --- | --- |
+| Portfolio | Personal site for designers and developers | [Open preview](templates/portfolio.html) |
+| SaaS landing page | Product and startup introduction | [Open preview](templates/saas.html) |
+| Creative studio | Agency and small business website | [Open preview](templates/agency.html) |
+
+Reusable examples live in [components/](components/).
 
 ## Quick start
 
@@ -19,7 +21,7 @@ No build tools or package installation are required.
 1. Clone or download this repository.
 2. Open `index.html` in your browser.
 
-For a local development server, you can use the VS Code Live Server extension or run:
+For a local server, run:
 
 ```bash
 python -m http.server 8000
@@ -31,41 +33,30 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ```text
 OpenWeb-BG/
-├── components/
-│   ├── buttons.html
-│   └── cards.html
-├── templates/
-│   ├── agency.html
-│   ├── portfolio.html
-│   └── saas.html
-├── app.js
-├── index.html
-├── styles.css
-└── README.md
+├── components/       # Reusable HTML/CSS patterns
+├── templates/        # Standalone website starters
+├── app.js            # Library search and category filters
+├── index.html        # Project website
+├── styles.css        # Project design system
+├── CONTRIBUTING.md   # Contribution guidelines
+└── LICENSE           # MIT License
 ```
 
-## Customization
+## Principles
 
-- Edit the template HTML files to replace sample content with your own.
-- Update `styles.css` to change the showcase site's colors, typography, and layout.
-- Add new template pages under `templates/` and link them from the gallery in `index.html`.
-- Add reusable snippets under `components/`.
-
-The sample brands and project copy in the starter pages are fictional placeholders. Replace demo contact links and content before publishing a customized site.
+- **Simple by default:** the core collection uses plain HTML, CSS, and JavaScript.
+- **Easy to adapt:** readable code and minimal setup.
+- **Responsive and accessible:** semantic markup, keyboard-friendly controls, and mobile layouts.
+- **Open to contributions:** improvements and new starters are welcome.
 
 ## Contributing
 
-Contributions are welcome. You can help by reporting issues, improving accessibility, adding templates, refining components, or improving documentation.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Make a focused change.
-4. Open a pull request with a clear description and screenshots where useful.
+## Project status
 
-## Current status
+OpenWeb-BG is an independent, early-stage open-source project. The listed templates are starter examples. We do not claim download counts, active users, or external adoption that have not been measured.
 
-OpenWeb-BG is an early-stage project. The templates and components are starter examples, not a claim of existing downloads, users, or external adoption.
+## License
 
----
-
-Made with care for the open web.
+This project is distributed under the [MIT License](LICENSE).
